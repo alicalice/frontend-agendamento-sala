@@ -1,0 +1,79 @@
+@import './base.css';
+@import "tailwindcss";
+
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-weight: normal;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    display: flex;
+    place-items: center;
+  }
+
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 2rem;
+  }
+}
+.app-card{
+  background: var(--bg-muted);
+  border: 1px solid rgba(168,85,247,0.18);
+  border-radius: 16px;
+  padding: 32px;
+}
+.container{
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/*////// Textos //////*/
+
+.text-title{
+  color: var(--primary-strong);
+}
+.text-subtitle{
+  color: var(--text-primary);
+}
+.text-description{
+  color: var(--text-muted);
+}
+.form-input {
+  background: #ffffff;
+  color: var(--text-primary);
+  border: 1px solid var(--primary-soft);
+  border-radius: 12px;
+  outline: none;
+}
+.primary-button {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.primary-button:hover {
+  background: var(--primary-strong);
+}
