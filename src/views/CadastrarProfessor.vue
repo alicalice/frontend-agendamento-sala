@@ -76,6 +76,27 @@ onMounted(()=>{
                     </button>
                 
             </div>
+            <div>
+                <div class="mt-8">
+
+                    <h3 class="text-subtitle text-lg font-semibold text-center">
+                        Professores cadastrados
+                    </h3>
+
+                    <ul class="mt-4 space-y-2">
+                        <li 
+                            v-for="usuario in usuarios" 
+                            :key="usuario.id"
+                            class="app-card px-4 py-3"
+                        >
+                            <strong>{{ usuario.nome }}</strong>
+                            <p>{{ usuario.email }}</p>
+                            <small>{{ usuario.role }}</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
         </section>
     </main>
 </template>

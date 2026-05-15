@@ -5,6 +5,8 @@ import { onMounted, ref } from 'vue';
 
 const usuarios = ref([]);
 const salas = ref([]);
+const reservas = ref([]);
+
 
 const usuarioId = ref('');
 const salaId = ref('');
@@ -27,6 +29,7 @@ async function Reservar() {
         }
     }
 
+
     
 
     try{ console.log(reserva);
@@ -43,11 +46,14 @@ async function Reservar() {
 
 }
 
-onMounted(carregarDados);
+onMounted(()=>{
+carregarDados()});
 
 async function carregarDados() {
     usuarios.value = (await axios.get('http://localhost:8080/usuarios')).data;
     salas.value = (await axios.get('http://localhost:8080/salas')).data;
+
+    reservas.value = (await axios.get('http://localhost:8080/reservas')).data;
 }
 
 
@@ -56,9 +62,9 @@ async function carregarDados() {
 
 <template>
 
-<main>
-    <div>
-        <h2>Reservar Sala</h2>
+<main class="container px-6">
+    <div class="app-card w-full max-w-md p-8 space-y-8">
+        <h2 class="text-title text-3xl font-bold">Reservar Sala</h2>
 
         <select v-model="usuarioId">
             <option disabled value="">Professor</option>
@@ -83,6 +89,20 @@ async function carregarDados() {
         <input type="time" v-model="horaFim">
 
         <button @click="Reservar">Reservar Sala</button>
+    </div>
+
+    <div>
+    <h3>Reservas cadastradas</h3>
+
+        <ul>
+            <li v-for="reserva in reservas" :key="reserva.id">
+                Professor: {{ reserva.usuario?.nome }} <br>
+                Sala: {{ reserva.sala?.nome }} <br>
+                Data: {{ reserva.data }} <br>
+                Horário: {{ reserva.horaInicio }} até {{ reserva.horaFim }} <br>
+                Status: {{ reserva.status }}
+            </li>
+        </ul>
     </div>
 </main>
 
